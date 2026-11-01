@@ -4546,3 +4546,155 @@ li.current-menu-item a {
     grid-template-columns: 1fr;
   }
 }
+
+/* Footer light theme — matches the sand header */
+.site-footer {
+  background:
+    radial-gradient(circle at top right, rgba(15, 139, 141, 0.12), transparent 30%),
+    radial-gradient(circle at bottom left, rgba(228, 162, 89, 0.12), transparent 26%),
+    linear-gradient(180deg, #f8f3ea 0%, #f3ece0 100%);
+  border-top: 1px solid rgba(18, 49, 60, 0.08);
+  color: var(--color-ink);
+}
+
+.site-footer .footer-journey-band {
+  border: 1px solid rgba(18, 49, 60, 0.1);
+  background:
+    radial-gradient(circle at top left, rgba(15, 139, 141, 0.1), transparent 30%),
+    radial-gradient(circle at bottom right, rgba(228, 162, 89, 0.1), transparent 28%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.7));
+  box-shadow: var(--shadow-soft);
+}
+
+.site-footer .footer-journey-band .footer-kicker {
+  color: var(--color-accent);
+}
+
+.site-footer .footer-journey-intro h2,
+.site-footer .journey-step h3,
+.site-footer .widget-title,
+.site-footer .footer-bottom .site-title,
+.site-footer .footer-bottom .site-title a {
+  color: var(--color-ink);
+}
+
+.site-footer .footer-journey-note,
+.site-footer .journey-step p,
+.site-footer .widget-customer-info .cs-info p,
+.site-footer .widget p,
+.site-footer .footer-kicker-soft,
+.site-footer .branding .site-description,
+.site-footer .footer-bottom .site-description,
+.site-footer .colophon p,
+.site-footer .colophon-note {
+  color: var(--color-ink-soft);
+}
+
+.site-footer .journey-step {
+  border: 1px solid rgba(18, 49, 60, 0.08);
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: none;
+}
+
+.site-footer .journey-step-index {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-deep);
+}
+
+.site-footer .footer-cta-card {
+  box-shadow: var(--shadow-soft);
+}
+
+.site-footer .footer-support-points-soft span {
+  background: rgba(18, 49, 60, 0.06);
+  color: var(--color-ink-soft);
+}
+
+.site-footer .footer-panel {
+  border: 1px solid rgba(18, 49, 60, 0.08);
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 18px 44px rgba(17, 47, 58, 0.08);
+}
+
+.site-footer .footer-brand {
+  background:
+    radial-gradient(circle at top left, rgba(15, 139, 141, 0.12), transparent 38%),
+    rgba(255, 255, 255, 0.76);
+}
+
+.site-footer .footer-panel-label {
+  color: var(--color-accent);
+}
+
+.site-footer .footer-social-links a {
+  border: 1px solid rgba(18, 49, 60, 0.1);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--color-ink);
+  box-shadow: 0 10px 24px rgba(18, 49, 60, 0.08);
+}
+
+.site-footer .footer-social-links a:hover {
+  border-color: rgba(15, 139, 141, 0.4);
+  background: #ffffff;
+  color: var(--color-accent);
+}
+
+.site-footer .footer-links a,
+.site-footer .widget-customer-info .cs-info a,
+.site-footer .site-title a,
+.site-footer .widget-customer-info .footer-contact-stack a {
+  color: var(--color-ink);
+}
+
+.site-footer .footer-links a:hover,
+.site-footer .widget-customer-info .cs-info a:hover,
+.site-footer .contact-links a:hover,
+.site-footer .site-title a:hover {
+  color: var(--color-accent);
+}
+
+.site-footer .footer-bottom {
+  background: transparent;
+}
+
+.site-footer .footer-bottom-wrap {
+  border-top: 1px solid rgba(18, 49, 60, 0.1);
+  background: transparent;
+  box-shadow: none;
+}
+
+.site-footer .contact-links a,
+.site-footer .contact-links .contact-card-multi {
+  border: 1px solid rgba(18, 49, 60, 0.08);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--color-ink);
+}
+
+.site-footer .contact-links a:hover {
+  border-color: rgba(15, 139, 141, 0.4);
+  background: #ffffff;
+}
+
+.site-footer .contact-links a .fa,
+.site-footer .contact-links .contact-card-multi > .fa,
+.site-footer .contact-links .contact-line .contact-line-icon {
+  color: var(--color-accent);
+}
+
+.site-footer .contact-label {
+  color: var(--color-ink-soft);
+}
+
+.site-footer .contact-value,
+.site-footer .footer-bottom .contact-links a,
+.site-footer .contact-links .contact-line {
+  color: var(--color-ink);
+}
+
+.site-footer .contact-links .contact-line:hover {
+  color: var(--color-accent);
+}
+
+.site-footer .colophon {
+  border-top: 1px solid rgba(18, 49, 60, 0.1);
+}
