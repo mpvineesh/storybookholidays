@@ -19,6 +19,7 @@ import {
   listHotels,
   updateHotel,
 } from '@/lib/api/hotelsApi';
+import { listAdminRegions } from '@/lib/api/regionsApi';
 
 const regionTone = {
   Kerala: 'success',
@@ -34,6 +35,7 @@ const HotelsPage = () => {
   const [search, setSearch] = React.useState('');
   const [regionFilter, setRegionFilter] = React.useState('All');
   const [typeFilter, setTypeFilter] = React.useState('All');
+  const [regions, setRegions] = React.useState(HOTEL_REGIONS);
 
   const [drawerOpen, setDrawerOpen] = React.useState(false);
   const [editing, setEditing] = React.useState(null);
@@ -59,6 +61,28 @@ const HotelsPage = () => {
   React.useEffect(() => {
     load();
   }, [load]);
+
+  React.useEffect(() => {
+    let cancelled = false;
+
+    listAdminRegions()
+      .then((response) => {
+        if (cancelled) return;
+        const nextRegions = (response.data || [])
+          .map((entry) => entry.region)
+          .filter(Boolean);
+        if (nextRegions.length > 0) {
+          setRegions(nextRegions);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setRegions(HOTEL_REGIONS);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   React.useEffect(() => {
     if (!successMessage) return undefined;
@@ -177,7 +201,7 @@ const HotelsPage = () => {
               aria-label="Filter by region"
             >
               <option value="All">All regions</option>
-              {HOTEL_REGIONS.map((region) => (
+              {regions.map((region) => (
                 <option key={region} value={region}>
                   {region}
                 </option>
