@@ -1,7 +1,7 @@
 const { getStoredFileName, getStoredFileUrl } = require("./objectStorage");
 const slugify = require("./slugify");
 
-const HOTEL_TYPES = ["Hotel", "Resort", "Homestay", "Houseboat", "Villa"];
+const HOTEL_TYPES = ["Hotel", "Resort", "Luxury Resort", "Luxury Hotel", "Boutique Hotel", "Heritage Resort", "Heritage Hotel", "Houseboat", "Home Stay", "Villa"];
 
 const mapHotelResponse = (req, hotelDocument) => {
   const hotelObject = hotelDocument.toObject ? hotelDocument.toObject() : hotelDocument;

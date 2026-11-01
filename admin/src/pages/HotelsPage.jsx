@@ -299,7 +299,7 @@ const HotelsPage = () => {
         onClose={closeDrawer}
         title={editing ? 'Edit property' : 'Add property'}
         description={
-          editing ? `Updating "${editing.name}"` : 'Add a hotel, resort, homestay, or houseboat.'
+          editing ? `Updating "${editing.name}"` : 'Add a hotel, resort, home stay, or houseboat.'
         }
       >
         <HotelForm

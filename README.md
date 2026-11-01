@@ -78,7 +78,7 @@ Returns a single itinerary by MongoDB document id.
 ### `GET /api/hotels`
 
 Returns visible hotels and resorts. Supports `?region=` and `?type=` filters
-(types: Hotel, Resort, Homestay, Houseboat, Villa). Sorted by `sortOrder`, then newest first.
+(types: Hotel, Resort, Luxury Resort, Luxury Hotel, Boutique Hotel, Heritage Resort, Heritage Hotel, Houseboat, Home Stay, Villa). Sorted by `sortOrder`, then newest first.
 
 ### `GET /api/hotels/slug/:slug`
 

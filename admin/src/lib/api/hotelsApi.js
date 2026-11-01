@@ -6,7 +6,7 @@ import {
 } from '../apiClient';
 
 export const HOTEL_REGIONS = ['Kerala', 'India', 'World'];
-export const HOTEL_TYPES = ['Hotel', 'Resort', 'Homestay', 'Houseboat', 'Villa'];
+export const HOTEL_TYPES = ['Hotel', 'Resort', 'Luxury Resort', 'Luxury Hotel', 'Boutique Hotel', 'Heritage Resort', 'Heritage Hotel', 'Houseboat', 'Home Stay', 'Villa'];
 
 export const listHotels = () => apiGet('/api/hotels/admin/all');
 

@@ -1,6 +1,6 @@
 const mongoose = require("mongoose");
 
-const HOTEL_TYPES = ["Hotel", "Resort", "Homestay", "Houseboat", "Villa"];
+const HOTEL_TYPES = ["Hotel", "Resort", "Luxury Resort", "Luxury Hotel", "Boutique Hotel", "Heritage Resort", "Heritage Hotel", "Houseboat", "Home Stay", "Villa"];
 const HOTEL_REGIONS = ["Kerala", "India", "World"];
 
 const galleryImageSchema = new mongoose.Schema(
