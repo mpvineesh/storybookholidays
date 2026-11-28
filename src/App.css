@@ -2198,10 +2198,15 @@ li.current-menu-item a {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  /* Undo the card styles from `.site-footer .contact-links a`; min-height: 100%
+     made wrapped lines as tall as the row and overlap the next row. */
+  min-height: 0;
   padding: 0;
   margin: 0;
   border: 0;
+  border-radius: 0;
   background: transparent;
+  line-height: 1.4;
   color: rgba(238, 249, 245, 0.94);
   text-decoration: none;
   transition: color 0.2s ease;
