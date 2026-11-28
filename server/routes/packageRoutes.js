@@ -12,15 +12,20 @@ const uploadPackageImage = require("../middleware/uploadPackageImage");
 
 const router = express.Router();
 
+const packageUploadFields = uploadPackageImage.fields([
+  { name: "image", maxCount: 1 },
+  { name: "dayImages", maxCount: 60 },
+]);
+
 router
   .route("/")
   .get(listPackages)
-  .post(requireAdmin, uploadPackageImage.single("image"), createPackage);
+  .post(requireAdmin, packageUploadFields, createPackage);
 
 router.get("/slug/:slug", getPackageBySlug);
 router
   .route("/:id")
-  .put(requireAdmin, uploadPackageImage.single("image"), updatePackage)
+  .put(requireAdmin, packageUploadFields, updatePackage)
   .delete(requireAdmin, deletePackage);
 
 module.exports = router;

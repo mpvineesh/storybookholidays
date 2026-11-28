@@ -2,6 +2,32 @@ const mongoose = require("mongoose");
 
 const PACKAGE_REGIONS = ["Kerala", "India", "World"];
 
+const itineraryDaySchema = new mongoose.Schema(
+  {
+    title: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+    description: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+    imagePath: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+    imageOriginalName: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+  },
+  { _id: false }
+);
+
 const packageSchema = new mongoose.Schema(
   {
     title: {
@@ -46,6 +72,11 @@ const packageSchema = new mongoose.Schema(
       type: String,
       trim: true,
       default: "",
+    },
+    // Day-by-day itinerary; the day number is the position in this array.
+    itinerary: {
+      type: [itineraryDaySchema],
+      default: [],
     },
   },
   {

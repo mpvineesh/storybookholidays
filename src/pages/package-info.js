@@ -18,6 +18,55 @@ const stripHtml = (value = '') => {
   return value.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 };
 
+const toParagraphs = (text = '') =>
+  text
+    .split(/\n\s*\n/)
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean);
+
+function PackageItinerary({ days = [] }) {
+  const visibleDays = days.filter((day) => day.title || day.description || day.imageUrl);
+  if (visibleDays.length === 0) return null;
+
+  return (
+    <section className="package-itinerary" aria-labelledby="package-itinerary-heading">
+      <h3 id="package-itinerary-heading" className="package-itinerary-heading">
+        Itinerary
+      </h3>
+      <ol className="package-itinerary-list">
+        {visibleDays.map((day, index) => (
+          <li
+            key={`${index}-${day.title}`}
+            className={`package-itinerary-day${day.imageUrl ? '' : ' package-itinerary-day--no-image'}`}
+          >
+            {day.imageUrl ? (
+              <figure className="package-itinerary-media">
+                <img
+                  src={day.imageUrl}
+                  alt={day.title || `Day ${index + 1}`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+            ) : null}
+            <div className="package-itinerary-body">
+              <span className="package-itinerary-label">
+                Day {String(index + 1).padStart(2, '0')}
+              </span>
+              {day.title ? <h4 className="package-itinerary-title">{day.title}</h4> : null}
+              {toParagraphs(day.description).map((paragraph, paragraphIndex) => (
+                <p key={paragraphIndex} className="package-itinerary-text">
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
 function PackageInfo() {
   const [packageEntry, setPackageEntry] = React.useState(null);
   const [fallbackPackage, setFallbackPackage] = React.useState(null);
@@ -121,6 +170,7 @@ function PackageInfo() {
                       className="package-detail-html"
                       dangerouslySetInnerHTML={{ __html: packageEntry.contentHtml }}
                     />
+                    <PackageItinerary days={packageEntry.itinerary} />
                   </div>
                 ) : null}
 

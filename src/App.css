@@ -405,6 +405,111 @@ li.current-menu-item a {
   background: rgba(15, 139, 141, 0.08);
 }
 
+/* Day-by-day itinerary: alternating image / text rows */
+.package-itinerary {
+  margin-top: 48px;
+}
+
+.package-itinerary-heading {
+  margin: 0 0 32px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem;
+  line-height: 1.1;
+  color: var(--color-ink);
+}
+
+.package-itinerary-list {
+  display: grid;
+  gap: 56px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.package-itinerary-day {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 48px;
+}
+
+.package-itinerary-day:nth-child(even) .package-itinerary-media {
+  order: 2;
+}
+
+.package-itinerary-day--no-image {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 760px;
+}
+
+.package-itinerary-media {
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background-color: var(--color-sand);
+  aspect-ratio: 4 / 3;
+}
+
+.package-itinerary .package-itinerary-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.package-itinerary-day:hover .package-itinerary-media img {
+  transform: scale(1.03);
+}
+
+.package-itinerary-label {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: var(--color-accent);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.package-itinerary-title {
+  margin: 0 0 16px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.9rem;
+  line-height: 1.15;
+  color: var(--color-ink);
+}
+
+.package-itinerary-text {
+  margin: 0 0 14px;
+  color: var(--color-ink-soft);
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+.package-itinerary-text:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 767px) {
+  .package-itinerary-list {
+    gap: 40px;
+  }
+
+  .package-itinerary-day {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .package-itinerary-day:nth-child(even) .package-itinerary-media {
+    order: 0;
+  }
+
+  .package-itinerary-title {
+    font-size: 1.6rem;
+  }
+}
+
 .button-outline {
   background: rgba(255, 255, 255, 0.78);
   color: var(--color-ink);

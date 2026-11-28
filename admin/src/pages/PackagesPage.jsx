@@ -249,6 +249,7 @@ const PackagesPage = () => {
       </Card>
 
       <Drawer
+        width="w-full max-w-3xl"
         open={drawerOpen}
         onClose={closeDrawer}
         title={editingPackage ? 'Edit package' : 'Create package'}

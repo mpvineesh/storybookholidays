@@ -20,6 +20,24 @@ export const buildPackageFormData = (form, imageFile) => {
   if (imageFile) {
     data.append('image', imageFile);
   }
+
+  // Day images go up as `dayImages`; each day references its file by index.
+  const dayFiles = [];
+  const itinerary = (form.itinerary || []).map((day) => {
+    const entry = {
+      title: day.title || '',
+      description: day.description || '',
+      imagePath: day.imageFile ? '' : day.imagePath || '',
+    };
+    if (day.imageFile) {
+      entry.newImageIndex = dayFiles.length;
+      dayFiles.push(day.imageFile);
+    }
+    return entry;
+  });
+  data.append('itinerary', JSON.stringify(itinerary));
+  dayFiles.forEach((file) => data.append('dayImages', file));
+
   return data;
 };
 

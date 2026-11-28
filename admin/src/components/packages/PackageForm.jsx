@@ -7,6 +7,7 @@ import Select from '@/components/ui/Select.jsx';
 import Textarea from '@/components/ui/Textarea.jsx';
 import RichTextEditor from '@/components/ui/RichTextEditor.jsx';
 import Alert from '@/components/ui/Alert.jsx';
+import ItineraryEditor, { toEditableDays } from '@/components/packages/ItineraryEditor.jsx';
 import { PACKAGE_REGIONS } from '@/lib/api/packagesApi';
 import { listAdminRegions } from '@/lib/api/regionsApi';
 
@@ -17,6 +18,7 @@ const emptyForm = () => ({
   duration: '',
   shortDescription: '',
   contentHtml: '',
+  itinerary: [],
 });
 
 const PackageForm = React.forwardRef(
@@ -58,6 +60,7 @@ const PackageForm = React.forwardRef(
           duration: initialPackage.duration || '',
           shortDescription: initialPackage.shortDescription || '',
           contentHtml: initialPackage.contentHtml || '',
+          itinerary: toEditableDays(initialPackage.itinerary),
         });
         setImageFile(null);
         setImagePreviewUrl(initialPackage.imageUrl || '');
@@ -214,9 +217,14 @@ const PackageForm = React.forwardRef(
             onChange={(value) =>
               setForm((current) => ({ ...current, contentHtml: value }))
             }
-            placeholder="Day by day itinerary, inclusions, etc."
+            placeholder="Overview, inclusions, exclusions, etc."
           />
         </div>
+
+        <ItineraryEditor
+          days={form.itinerary}
+          onChange={(itinerary) => setForm((current) => ({ ...current, itinerary }))}
+        />
 
         <div className="flex items-center justify-end gap-2 pt-2">
           <Button
