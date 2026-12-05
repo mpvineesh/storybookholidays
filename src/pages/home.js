@@ -8,12 +8,6 @@ import {
   getTestimonials as getTestimonialsFromApi,
 } from '../services/itineraryAdminApi';
 import { DEFAULT_TESTIMONIALS } from '../services/testimonialDefaults';
-import { getHomeContent } from '../services/homeContentApi';
-import {
-  defaultHomeContent,
-  fillRegion,
-  mergeHomeContent,
-} from '../services/homeContentDefaults';
 import { useRegionContent } from '../context/RegionContext';
 import Seo from '../common/Seo';
 
@@ -109,30 +103,16 @@ function Home({ region: regionFromRoute, regionSlug }) {
   const heroBadges = heroFromContent.badges || [];
   const planningPointsFromContext = (content.planning && content.planning.points) || [];
   const statsFromContext = content.stats || [];
+  const experience = content.experience || {};
+  const experienceCards = (experience.themes || []).filter(
+    (card) => card.label || card.title || card.description
+  );
 
   const [packages, setPackages] = React.useState([]);
   const [apiDestinations, setApiDestinations] = React.useState([]);
   const [testimonials, setTestimonials] = React.useState(DEFAULT_TESTIMONIALS);
-  const [homeContent, setHomeContent] = React.useState(defaultHomeContent);
-  const { experience } = homeContent;
   const [activeHeroSlide, setActiveHeroSlide] = React.useState(0);
   const [loadedHeroSlides, setLoadedHeroSlides] = React.useState(() => new Set([0]));
-
-  React.useEffect(() => {
-    let isMounted = true;
-
-    getHomeContent()
-      .then((response) => {
-        if (isMounted) setHomeContent(mergeHomeContent(response.data));
-      })
-      .catch(() => {
-        /* keep defaults */
-      });
-
-    return () => {
-      isMounted = false;
-    };
-  }, []);
 
   React.useEffect(() => {
     let isMounted = true;
@@ -470,22 +450,22 @@ function Home({ region: regionFromRoute, regionSlug }) {
           </div>
         </section>
 
-        {experience.cards.length > 0 ? (
+        {experienceCards.length > 0 ? (
           <section className="fullwidth-block experience-section">
             <div className="container">
               <div className="section-heading compact">
                 <div>
-                  <p className="section-kicker">{fillRegion(experience.kicker, region)}</p>
-                  <h2 className="section-title">{fillRegion(experience.title, region)}</h2>
+                  <p className="section-kicker">{experience.kicker}</p>
+                  <h2 className="section-title">{experience.title}</h2>
                 </div>
               </div>
 
               <div className="experience-grid">
-                {experience.cards.map((card, index) => (
+                {experienceCards.map((card, index) => (
                   <article className="experience-card" key={`${card.label}-${index}`}>
-                    <span className="experience-label">{fillRegion(card.label, region)}</span>
-                    <h3>{fillRegion(card.title, region)}</h3>
-                    <p>{fillRegion(card.description, region)}</p>
+                    <span className="experience-label">{card.label}</span>
+                    <h3>{card.title}</h3>
+                    <p>{card.description}</p>
                   </article>
                 ))}
               </div>

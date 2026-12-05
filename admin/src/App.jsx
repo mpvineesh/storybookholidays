@@ -11,7 +11,6 @@ import BlogsPage from '@/pages/BlogsPage.jsx';
 import RegionsPage from '@/pages/RegionsPage.jsx';
 import RegionContentPage from '@/pages/RegionContentPage.jsx';
 import AboutContentPage from '@/pages/AboutContentPage.jsx';
-import HomeContentPage from '@/pages/HomeContentPage.jsx';
 import InquiriesPage from '@/pages/InquiriesPage.jsx';
 import TestimonialsPage from '@/pages/TestimonialsPage.jsx';
 import TeamMembersPage from '@/pages/TeamMembersPage.jsx';
@@ -33,7 +32,6 @@ const App = () => (
       <Route path="/blog" element={<BlogsPage />} />
       <Route path="/regions" element={<RegionsPage />} />
       <Route path="/region-content" element={<RegionContentPage />} />
-      <Route path="/home-content" element={<HomeContentPage />} />
       <Route path="/about-content" element={<AboutContentPage />} />
       <Route path="/testimonials" element={<TestimonialsPage />} />
       <Route path="/team" element={<TeamMembersPage />} />
