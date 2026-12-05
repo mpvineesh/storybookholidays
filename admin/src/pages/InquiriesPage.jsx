@@ -101,7 +101,14 @@ const InquiriesPage = () => {
       if (statusFilter !== 'All' && entry.status !== statusFilter) return false;
       if (sourceFilter !== 'All' && (entry.source || 'contact') !== sourceFilter) return false;
       if (!query) return true;
-      return [entry.name, entry.email, entry.phone, entry.accommodationType, entry.packageTitle]
+      return [
+        entry.name,
+        entry.email,
+        entry.phone,
+        entry.accommodationType,
+        entry.packageTitle,
+        entry.packageCategory,
+      ]
         .filter(Boolean)
         .some((value) => String(value).toLowerCase().includes(query));
     });
@@ -298,6 +305,30 @@ const InquiriesPage = () => {
                               <span className="text-ink-subtle">Package:</span>{' '}
                               {entry.packageTitle || entry.packageSlug || '—'}
                             </p>
+                            {entry.arrivalDate ? (
+                              <p className="mt-0.5">
+                                <span className="text-ink-subtle">Travel date:</span>{' '}
+                                {formatArrivalDate(entry.arrivalDate)}
+                              </p>
+                            ) : null}
+                            {entry.numberOfTravellers ? (
+                              <p className="mt-0.5">
+                                <span className="text-ink-subtle">Travellers:</span>{' '}
+                                {entry.numberOfTravellers}
+                              </p>
+                            ) : null}
+                            {entry.numberOfDays ? (
+                              <p className="mt-0.5">
+                                <span className="text-ink-subtle">Days:</span>{' '}
+                                {entry.numberOfDays}
+                              </p>
+                            ) : null}
+                            {entry.packageCategory ? (
+                              <p className="mt-0.5">
+                                <span className="text-ink-subtle">Category:</span>{' '}
+                                {entry.packageCategory}
+                              </p>
+                            ) : null}
                             {entry.packageSlug ? (
                               <p className="mt-0.5">
                                 <a

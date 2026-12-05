@@ -86,7 +86,7 @@ function PackageChecklist({ title, items, variant }) {
   );
 }
 
-function PackageDetails({ packageEntry }) {
+function PackageDetails({ packageEntry, onBookNow }) {
   const inclusions = packageEntry.inclusions || [];
   const exclusions = packageEntry.exclusions || [];
   const costRows = (packageEntry.costRows || []).filter((row) => row.label || row.price);
@@ -125,6 +125,15 @@ function PackageDetails({ packageEntry }) {
             </dl>
           ) : null}
           {costNotes ? <p className="package-cost-notes">{costNotes}</p> : null}
+          <div className="package-cost-actions">
+            <button type="button" className="button" onClick={onBookNow}>
+              Book Now
+            </button>
+            <p className="package-cost-actions-note">
+              Share your travel date and group size and we will confirm availability and the
+              final price.
+            </p>
+          </div>
         </section>
       ) : null}
     </div>
@@ -136,6 +145,9 @@ function PackageInfo() {
   const [fallbackPackage, setFallbackPackage] = React.useState(null);
   const [isLoading, setIsLoading] = React.useState(true);
   const [errorMessage, setErrorMessage] = React.useState('');
+  const [isBookingOpen, setIsBookingOpen] = React.useState(false);
+  const openBooking = React.useCallback(() => setIsBookingOpen(true), []);
+  const closeBooking = React.useCallback(() => setIsBookingOpen(false), []);
   const { slug: packageName } = useParams();
 
   React.useEffect(() => {
@@ -235,7 +247,7 @@ function PackageInfo() {
                       dangerouslySetInnerHTML={{ __html: packageEntry.contentHtml }}
                     />
                     <PackageItinerary days={packageEntry.itinerary} />
-                    <PackageDetails packageEntry={packageEntry} />
+                    <PackageDetails packageEntry={packageEntry} onBookNow={openBooking} />
                   </div>
                 ) : null}
 
@@ -263,6 +275,10 @@ function PackageInfo() {
           packageTitle={bookablePackage.title}
           packageSlug={packageName || ''}
           region={packageEntry?.region}
+          duration={packageEntry?.duration}
+          isOpen={isBookingOpen}
+          onOpen={openBooking}
+          onClose={closeBooking}
         />
       ) : null}
       	<Footer/>

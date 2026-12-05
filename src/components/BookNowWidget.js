@@ -1,18 +1,42 @@
 import React from 'react';
-import { submitInquiry } from '../services/inquiryApi';
+import { PACKAGE_CATEGORIES, submitInquiry } from '../services/inquiryApi';
 
 const initialFormState = {
   name: '',
   email: '',
   phone: '',
+  travelDate: '',
+  travellers: '',
+  days: '',
+  category: '',
   message: '',
+};
+
+// "5 Nights / 6 Days" -> "6", so the days field starts from the package length.
+const daysFromDuration = (duration = '') => {
+  const match = String(duration).match(/(\d+)\s*days?/i);
+  return match ? match[1] : '';
+};
+
+const todayIso = () => {
+  const now = new Date();
+  const local = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
+  return local.toISOString().slice(0, 10);
+};
+
+const isWholeNumberIn = (value, min, max) => {
+  const parsed = Number(value);
+  return Number.isInteger(parsed) && parsed >= min && parsed <= max;
 };
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-function BookNowWidget({ packageTitle, packageSlug, region }) {
-  const [isOpen, setIsOpen] = React.useState(false);
-  const [form, setForm] = React.useState(initialFormState);
+function BookNowWidget({ packageTitle, packageSlug, region, duration, isOpen, onOpen, onClose }) {
+  const buildInitialForm = React.useCallback(
+    () => ({ ...initialFormState, days: daysFromDuration(duration) }),
+    [duration]
+  );
+  const [form, setForm] = React.useState(buildInitialForm);
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [errorMessage, setErrorMessage] = React.useState('');
   const [successMessage, setSuccessMessage] = React.useState('');
@@ -24,9 +48,21 @@ function BookNowWidget({ packageTitle, packageSlug, region }) {
   };
 
   const close = React.useCallback(() => {
-    setIsOpen(false);
+    onClose();
     setErrorMessage('');
-  }, []);
+  }, [onClose]);
+
+  // The package (and its duration) loads after the first render.
+  React.useEffect(() => {
+    setForm((previous) =>
+      previous.days ? previous : { ...previous, days: daysFromDuration(duration) }
+    );
+  }, [duration]);
+
+  // Each time the form opens, start without a stale thank-you message.
+  React.useEffect(() => {
+    if (isOpen) setSuccessMessage('');
+  }, [isOpen]);
 
   React.useEffect(() => {
     if (!isOpen) return undefined;
@@ -62,6 +98,22 @@ function BookNowWidget({ packageTitle, packageSlug, region }) {
       setErrorMessage('Please enter your mobile number.');
       return;
     }
+    if (!form.travelDate) {
+      setErrorMessage('Please choose your travel date.');
+      return;
+    }
+    if (!isWholeNumberIn(form.travellers, 1, 500)) {
+      setErrorMessage('Please enter the number of travellers.');
+      return;
+    }
+    if (!isWholeNumberIn(form.days, 1, 99)) {
+      setErrorMessage('Please enter the number of days.');
+      return;
+    }
+    if (!form.category) {
+      setErrorMessage('Please choose a package category.');
+      return;
+    }
 
     setIsSubmitting(true);
     try {
@@ -70,6 +122,10 @@ function BookNowWidget({ packageTitle, packageSlug, region }) {
         name: form.name.trim(),
         email: form.email.trim(),
         phone: form.phone.trim(),
+        arrivalDate: form.travelDate,
+        numberOfTravellers: Number(form.travellers),
+        numberOfDays: Number(form.days),
+        packageCategory: form.category,
         message: form.message.trim(),
         packageTitle,
         packageSlug,
@@ -78,7 +134,7 @@ function BookNowWidget({ packageTitle, packageSlug, region }) {
       setSuccessMessage(
         'Thank you! We have received your booking enquiry and will get back to you shortly.'
       );
-      setForm(initialFormState);
+      setForm(buildInitialForm());
     } catch (error) {
       setErrorMessage(error.message || 'Could not submit. Please try again.');
     } finally {
@@ -86,14 +142,9 @@ function BookNowWidget({ packageTitle, packageSlug, region }) {
     }
   };
 
-  const handleOpen = () => {
-    setSuccessMessage('');
-    setIsOpen(true);
-  };
-
   return (
     <React.Fragment>
-      <button type="button" className="book-now-float" onClick={handleOpen}>
+      <button type="button" className="book-now-float" onClick={onOpen}>
         <i className="fa fa-calendar-check-o" aria-hidden="true" />
         <span>Book Now</span>
       </button>
@@ -181,16 +232,83 @@ function BookNowWidget({ packageTitle, packageSlug, region }) {
                   </div>
                 </div>
 
+                <div className="inquiry-grid">
+                  <div className="inquiry-field">
+                    <label className="inquiry-label" htmlFor="book-now-date">
+                      Travel date <span className="inquiry-required">*</span>
+                    </label>
+                    <input
+                      id="book-now-date"
+                      type="date"
+                      min={todayIso()}
+                      value={form.travelDate}
+                      onChange={updateField('travelDate')}
+                      required
+                    />
+                  </div>
+                  <div className="inquiry-field">
+                    <label className="inquiry-label" htmlFor="book-now-category">
+                      Package category <span className="inquiry-required">*</span>
+                    </label>
+                    <select
+                      id="book-now-category"
+                      value={form.category}
+                      onChange={updateField('category')}
+                      required
+                    >
+                      <option value="">Select category</option>
+                      {PACKAGE_CATEGORIES.map((category) => (
+                        <option key={category} value={category}>
+                          {category}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div className="inquiry-grid">
+                  <div className="inquiry-field">
+                    <label className="inquiry-label" htmlFor="book-now-travellers">
+                      No. of travellers (pax) <span className="inquiry-required">*</span>
+                    </label>
+                    <input
+                      id="book-now-travellers"
+                      type="number"
+                      min="1"
+                      max="500"
+                      inputMode="numeric"
+                      value={form.travellers}
+                      onChange={updateField('travellers')}
+                      required
+                    />
+                  </div>
+                  <div className="inquiry-field">
+                    <label className="inquiry-label" htmlFor="book-now-days">
+                      No. of days <span className="inquiry-required">*</span>
+                    </label>
+                    <input
+                      id="book-now-days"
+                      type="number"
+                      min="1"
+                      max="99"
+                      inputMode="numeric"
+                      value={form.days}
+                      onChange={updateField('days')}
+                      required
+                    />
+                  </div>
+                </div>
+
                 <div className="inquiry-field">
                   <label className="inquiry-label" htmlFor="book-now-message">
                     Your Enquiry
                   </label>
                   <textarea
                     id="book-now-message"
-                    rows={4}
+                    rows={3}
                     value={form.message}
                     onChange={updateField('message')}
-                    placeholder="Travel dates, number of travellers, special requests…"
+                    placeholder="Special requests or anything else we should know…"
                   />
                 </div>
 

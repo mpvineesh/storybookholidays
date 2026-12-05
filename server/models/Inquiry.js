@@ -12,6 +12,7 @@ const ACCOMMODATION_TYPES = [
   "Homestay",
   "Houseboat",
 ];
+const PACKAGE_CATEGORIES = ["3 Star", "4 Star", "5 Star"];
 
 const inquirySchema = new mongoose.Schema(
   {
@@ -80,6 +81,26 @@ const inquirySchema = new mongoose.Schema(
       },
       default: "contact",
     },
+    // Package "Book Now" details. Travel date is stored in arrivalDate.
+    numberOfTravellers: {
+      type: Number,
+      min: [1, "Number of travellers must be at least 1"],
+      max: [500, "Number of travellers is too large"],
+    },
+    numberOfDays: {
+      type: Number,
+      min: [1, "Number of days must be at least 1"],
+      max: [99, "Number of days must be at most 99"],
+    },
+    packageCategory: {
+      type: String,
+      trim: true,
+      default: "",
+      enum: {
+        values: ["", ...PACKAGE_CATEGORIES],
+        message: "Package category must be one of: 3 Star, 4 Star, 5 Star",
+      },
+    },
     packageTitle: {
       type: String,
       trim: true,
@@ -123,5 +144,6 @@ InquiryModel.REGIONS = INQUIRY_REGIONS;
 InquiryModel.STATUSES = INQUIRY_STATUSES;
 InquiryModel.SOURCES = INQUIRY_SOURCES;
 InquiryModel.ACCOMMODATION_TYPES = ACCOMMODATION_TYPES;
+InquiryModel.PACKAGE_CATEGORIES = PACKAGE_CATEGORIES;
 
 module.exports = InquiryModel;

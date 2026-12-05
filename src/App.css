@@ -666,6 +666,22 @@ li.current-menu-item a {
   white-space: pre-line;
 }
 
+.package-cost-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+  margin-top: 24px;
+}
+
+.package-cost-actions-note {
+  flex: 1 1 260px;
+  margin: 0;
+  color: var(--color-ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
 @media (max-width: 767px) {
   .package-checklists {
     grid-template-columns: minmax(0, 1fr);

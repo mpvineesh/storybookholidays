@@ -32,6 +32,11 @@ const parseArrivalDate = (value) => {
 const parseText = (value, maxLength) =>
   typeof value === "string" ? value.trim().slice(0, maxLength) : "";
 
+const parseCount = (value) => {
+  const parsed = Number.parseInt(value, 10);
+  return Number.isNaN(parsed) ? undefined : parsed;
+};
+
 const parseInquiryInput = (body = {}) => {
   const source = Inquiry.SOURCES.includes(body.source) ? body.source : "contact";
   const parsedNights = Number.parseInt(body.numberOfNights, 10);
@@ -49,6 +54,13 @@ const parseInquiryInput = (body = {}) => {
     isHoneymoon: parseBoolean(body.isHoneymoon),
     region: Inquiry.REGIONS.includes(body.region) ? body.region : "Kerala",
     source,
+    numberOfTravellers:
+      source === "package" ? parseCount(body.numberOfTravellers) : undefined,
+    numberOfDays: source === "package" ? parseCount(body.numberOfDays) : undefined,
+    packageCategory:
+      source === "package" && typeof body.packageCategory === "string"
+        ? body.packageCategory.trim()
+        : "",
     packageTitle: source === "package" ? parseText(body.packageTitle, 200) : "",
     packageSlug: source === "package" ? parseText(body.packageSlug, 200) : "",
     message: parseText(body.message, 2000),
@@ -94,6 +106,7 @@ const listInquiries = async (req, res, next) => {
         { email: regex },
         { phone: regex },
         { packageTitle: regex },
+        { packageCategory: regex },
       ];
     }
 

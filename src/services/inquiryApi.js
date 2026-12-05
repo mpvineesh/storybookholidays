@@ -37,6 +37,8 @@ export const submitInquiry = async (payload) => {
   return parseResponse(response);
 };
 
+export const PACKAGE_CATEGORIES = ['3 Star', '4 Star', '5 Star'];
+
 export const ACCOMMODATION_TYPES = [
   'Budget',
   'Standard',
