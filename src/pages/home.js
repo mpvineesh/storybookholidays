@@ -8,6 +8,12 @@ import {
   getTestimonials as getTestimonialsFromApi,
 } from '../services/itineraryAdminApi';
 import { DEFAULT_TESTIMONIALS } from '../services/testimonialDefaults';
+import { getHomeContent } from '../services/homeContentApi';
+import {
+  defaultHomeContent,
+  fillRegion,
+  mergeHomeContent,
+} from '../services/homeContentDefaults';
 import { useRegionContent } from '../context/RegionContext';
 import Seo from '../common/Seo';
 
@@ -62,33 +68,6 @@ const destinationHighlights = [
   },
 ];
 
-const localInsightTitle = {
-  Kerala: 'Kerala through stories, food, and culture',
-  India: 'India through stories, food, and culture',
-  World: 'The world through stories, food, and culture',
-};
-
-const buildExperienceThemes = (region) => [
-  {
-    label: 'Slow Luxury',
-    title: 'Thoughtful journeys with space to breathe',
-    description:
-      'We balance signature sights with quiet moments so your holiday feels restorative, not rushed.',
-  },
-  {
-    label: 'Local Insight',
-    title: localInsightTitle[region] || localInsightTitle.Kerala,
-    description:
-      'From village life to living traditions, each route is shaped with local knowledge that adds depth to every stop.',
-  },
-  {
-    label: 'Seamless Support',
-    title: 'Everything arranged before you arrive',
-    description:
-      'Accommodation, transport, and activity planning come together in one coordinated experience from start to finish.',
-  },
-];
-
 const normalizeSlide = (slide) => ({
   title: slide.title || '',
   subtitle: slide.subtitle || '',
@@ -134,8 +113,26 @@ function Home({ region: regionFromRoute, regionSlug }) {
   const [packages, setPackages] = React.useState([]);
   const [apiDestinations, setApiDestinations] = React.useState([]);
   const [testimonials, setTestimonials] = React.useState(DEFAULT_TESTIMONIALS);
+  const [homeContent, setHomeContent] = React.useState(defaultHomeContent);
+  const { experience } = homeContent;
   const [activeHeroSlide, setActiveHeroSlide] = React.useState(0);
   const [loadedHeroSlides, setLoadedHeroSlides] = React.useState(() => new Set([0]));
+
+  React.useEffect(() => {
+    let isMounted = true;
+
+    getHomeContent()
+      .then((response) => {
+        if (isMounted) setHomeContent(mergeHomeContent(response.data));
+      })
+      .catch(() => {
+        /* keep defaults */
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   React.useEffect(() => {
     let isMounted = true;
@@ -473,26 +470,28 @@ function Home({ region: regionFromRoute, regionSlug }) {
           </div>
         </section>
 
-        <section className="fullwidth-block experience-section">
-          <div className="container">
-            <div className="section-heading compact">
-              <div>
-                <p className="section-kicker">Designed around your travel style</p>
-                <h2 className="section-title">A more attractive trip starts with better pacing.</h2>
+        {experience.cards.length > 0 ? (
+          <section className="fullwidth-block experience-section">
+            <div className="container">
+              <div className="section-heading compact">
+                <div>
+                  <p className="section-kicker">{fillRegion(experience.kicker, region)}</p>
+                  <h2 className="section-title">{fillRegion(experience.title, region)}</h2>
+                </div>
+              </div>
+
+              <div className="experience-grid">
+                {experience.cards.map((card, index) => (
+                  <article className="experience-card" key={`${card.label}-${index}`}>
+                    <span className="experience-label">{fillRegion(card.label, region)}</span>
+                    <h3>{fillRegion(card.title, region)}</h3>
+                    <p>{fillRegion(card.description, region)}</p>
+                  </article>
+                ))}
               </div>
             </div>
-
-            <div className="experience-grid">
-              {buildExperienceThemes(region).map((theme) => (
-                <article className="experience-card" key={theme.title}>
-                  <span className="experience-label">{theme.label}</span>
-                  <h3>{theme.title}</h3>
-                  <p>{theme.description}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
+          </section>
+        ) : null}
 
         {testimonials.length > 0 ? (
           <section className="fullwidth-block testimonial-section">

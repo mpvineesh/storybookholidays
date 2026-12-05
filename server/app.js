@@ -3,6 +3,7 @@ const cors = require("cors");
 const path = require("path");
 
 const aboutContentRoutes = require("./routes/aboutContentRoutes");
+const homeContentRoutes = require("./routes/homeContentRoutes");
 const adminRoutes = require("./routes/adminRoutes");
 const blogRoutes = require("./routes/blogRoutes");
 const destinationRoutes = require("./routes/destinationRoutes");
@@ -64,6 +65,7 @@ app.use("/api/about-content", aboutContentRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/blogs", blogRoutes);
 app.use("/api/destinations", destinationRoutes);
+app.use("/api/home-content", homeContentRoutes);
 app.use("/api/hotels", hotelRoutes);
 app.use("/api/inquiries", inquiryRoutes);
 app.use("/api/itineraries", itineraryRoutes);

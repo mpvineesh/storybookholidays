@@ -54,7 +54,6 @@ const emptyContent = () => ({
   planning: { points: [] },
   destinations: { kicker: '', title: '', items: [] },
   packagesSection: { kicker: '', title: '' },
-  experience: { kicker: '', title: '', themes: [] },
   stats: [],
   footer: emptyFooter(),
 });
@@ -75,7 +74,6 @@ const emptyDestinationItem = () => ({
   highlights: [],
 });
 
-const emptyTheme = () => ({ label: '', title: '', description: '' });
 
 const emptyStat = () => ({ value: '', label: '' });
 
@@ -102,11 +100,6 @@ const mergeWithDefaults = (incoming) => {
       items: incoming?.destinations?.items || [],
     },
     packagesSection: { ...base.packagesSection, ...(incoming?.packagesSection || {}) },
-    experience: {
-      ...base.experience,
-      ...(incoming?.experience || {}),
-      themes: incoming?.experience?.themes || [],
-    },
     stats: incoming?.stats || [],
     footer: mergeFooter(incoming?.footer),
   };
@@ -269,32 +262,6 @@ const RegionContentPage = () => {
       const items = [...(current.destinations?.items || [])];
       items.splice(index, 1);
       return { ...current, destinations: { ...current.destinations, items } };
-    });
-  };
-
-  const updateTheme = (index, key, value) => {
-    setContent((current) => {
-      const themes = [...(current.experience?.themes || [])];
-      themes[index] = { ...themes[index], [key]: value };
-      return { ...current, experience: { ...current.experience, themes } };
-    });
-  };
-
-  const addTheme = () => {
-    setContent((current) => ({
-      ...current,
-      experience: {
-        ...current.experience,
-        themes: [...(current.experience?.themes || []), emptyTheme()],
-      },
-    }));
-  };
-
-  const removeTheme = (index) => {
-    setContent((current) => {
-      const themes = [...(current.experience?.themes || [])];
-      themes.splice(index, 1);
-      return { ...current, experience: { ...current.experience, themes } };
     });
   };
 
@@ -632,102 +599,6 @@ const RegionContentPage = () => {
                     placeholder="Featured packages"
                   />
                 </div>
-              </div>
-            </CardBody>
-          </Card>
-
-          <Card>
-            <CardBody className="space-y-4">
-              <div>
-                <h3 className="text-base font-semibold text-ink">Experience themes</h3>
-                <p className="text-xs text-ink-muted mt-0.5">
-                  Themes that describe the {activeRegion} experience.
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                  <Label>Kicker</Label>
-                  <Input
-                    value={content.experience?.kicker || ''}
-                    onChange={(event) => updateField('experience.kicker', event.target.value)}
-                    placeholder="Why travel with us"
-                  />
-                </div>
-                <div>
-                  <Label>Title</Label>
-                  <Input
-                    value={content.experience?.title || ''}
-                    onChange={(event) => updateField('experience.title', event.target.value)}
-                    placeholder="A different kind of holiday"
-                  />
-                </div>
-              </div>
-
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <h4 className="text-sm font-semibold text-ink">Themes</h4>
-                  <Button type="button" variant="secondary" size="sm" onClick={addTheme}>
-                    <Plus size={14} />
-                    Add theme
-                  </Button>
-                </div>
-
-                {(content.experience?.themes || []).length === 0 ? (
-                  <p className="text-sm text-ink-muted">No themes added.</p>
-                ) : (
-                  <div className="space-y-3">
-                    {(content.experience?.themes || []).map((theme, index) => (
-                      <div
-                        key={index}
-                        className="rounded-lg border border-border bg-bg-page p-4 space-y-3"
-                      >
-                        <div className="flex items-center justify-between">
-                          <p className="text-sm font-semibold text-ink">Theme {index + 1}</p>
-                          <Button
-                            type="button"
-                            variant="ghost"
-                            size="sm"
-                            className="text-rose-600 hover:bg-rose-50"
-                            onClick={() => removeTheme(index)}
-                          >
-                            Remove
-                          </Button>
-                        </div>
-
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                          <div>
-                            <Label>Label</Label>
-                            <Input
-                              value={theme.label || ''}
-                              onChange={(event) => updateTheme(index, 'label', event.target.value)}
-                              placeholder="Slow Luxury"
-                            />
-                          </div>
-                          <div>
-                            <Label>Title</Label>
-                            <Input
-                              value={theme.title || ''}
-                              onChange={(event) => updateTheme(index, 'title', event.target.value)}
-                              placeholder="Thoughtful journeys"
-                            />
-                          </div>
-                        </div>
-
-                        <div>
-                          <Label>Description</Label>
-                          <Textarea
-                            rows={2}
-                            value={theme.description || ''}
-                            onChange={(event) =>
-                              updateTheme(index, 'description', event.target.value)
-                            }
-                          />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
               </div>
             </CardBody>
           </Card>
