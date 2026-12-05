@@ -8,6 +8,10 @@ import Textarea from '@/components/ui/Textarea.jsx';
 import RichTextEditor from '@/components/ui/RichTextEditor.jsx';
 import Alert from '@/components/ui/Alert.jsx';
 import ItineraryEditor, { toEditableDays } from '@/components/packages/ItineraryEditor.jsx';
+import PackageDetailsEditor, {
+  listToText,
+  toEditableCostRows,
+} from '@/components/packages/PackageDetailsEditor.jsx';
 import { PACKAGE_REGIONS } from '@/lib/api/packagesApi';
 import { listAdminRegions } from '@/lib/api/regionsApi';
 
@@ -19,6 +23,10 @@ const emptyForm = () => ({
   shortDescription: '',
   contentHtml: '',
   itinerary: [],
+  inclusionsText: '',
+  exclusionsText: '',
+  costRows: [],
+  costNotes: '',
 });
 
 const PackageForm = React.forwardRef(
@@ -61,6 +69,10 @@ const PackageForm = React.forwardRef(
           shortDescription: initialPackage.shortDescription || '',
           contentHtml: initialPackage.contentHtml || '',
           itinerary: toEditableDays(initialPackage.itinerary),
+          inclusionsText: listToText(initialPackage.inclusions),
+          exclusionsText: listToText(initialPackage.exclusions),
+          costRows: toEditableCostRows(initialPackage.costRows),
+          costNotes: initialPackage.costNotes || '',
         });
         setImageFile(null);
         setImagePreviewUrl(initialPackage.imageUrl || '');
@@ -224,6 +236,13 @@ const PackageForm = React.forwardRef(
         <ItineraryEditor
           days={form.itinerary}
           onChange={(itinerary) => setForm((current) => ({ ...current, itinerary }))}
+        />
+
+        <PackageDetailsEditor
+          form={form}
+          onFieldChange={(name, value) =>
+            setForm((current) => ({ ...current, [name]: value }))
+          }
         />
 
         <div className="flex items-center justify-end gap-2 pt-2">

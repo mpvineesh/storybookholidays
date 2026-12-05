@@ -4,6 +4,7 @@ import {
   apiPostMultipart,
   apiPutMultipart,
 } from '../apiClient';
+import { textToList } from '@/components/packages/PackageDetailsEditor.jsx';
 
 export const PACKAGE_REGIONS = ['Kerala', 'India', 'World'];
 
@@ -36,6 +37,18 @@ export const buildPackageFormData = (form, imageFile) => {
     return entry;
   });
   data.append('itinerary', JSON.stringify(itinerary));
+
+  data.append('inclusions', JSON.stringify(textToList(form.inclusionsText)));
+  data.append('exclusions', JSON.stringify(textToList(form.exclusionsText)));
+  data.append(
+    'costRows',
+    JSON.stringify(
+      (form.costRows || [])
+        .map((row) => ({ label: row.label.trim(), price: row.price.trim() }))
+        .filter((row) => row.label || row.price)
+    )
+  );
+  data.append('costNotes', form.costNotes || '');
   dayFiles.forEach((file) => data.append('dayImages', file));
 
   return data;

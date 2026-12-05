@@ -67,6 +67,70 @@ function PackageItinerary({ days = [] }) {
   );
 }
 
+function PackageChecklist({ title, items, variant }) {
+  if (!items || items.length === 0) return null;
+  const icon = variant === 'included' ? 'fa-check' : 'fa-times';
+
+  return (
+    <div className={`package-checklist package-checklist--${variant}`}>
+      <h3 className="package-section-heading">{title}</h3>
+      <ul className="package-checklist-list">
+        {items.map((item, index) => (
+          <li key={index} className="package-checklist-item">
+            <i className={`fa ${icon} package-checklist-icon`} aria-hidden="true" />
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function PackageDetails({ packageEntry }) {
+  const inclusions = packageEntry.inclusions || [];
+  const exclusions = packageEntry.exclusions || [];
+  const costRows = (packageEntry.costRows || []).filter((row) => row.label || row.price);
+  const costNotes = packageEntry.costNotes || '';
+  const hasChecklists = inclusions.length > 0 || exclusions.length > 0;
+  const hasCost = costRows.length > 0 || Boolean(costNotes);
+
+  if (!hasChecklists && !hasCost) return null;
+
+  return (
+    <div className="package-details">
+      {hasChecklists ? (
+        <div
+          className={`package-checklists${
+            inclusions.length > 0 && exclusions.length > 0 ? '' : ' package-checklists--single'
+          }`}
+        >
+          <PackageChecklist title="Inclusions" items={inclusions} variant="included" />
+          <PackageChecklist title="Exclusions" items={exclusions} variant="excluded" />
+        </div>
+      ) : null}
+
+      {hasCost ? (
+        <section className="package-cost" aria-labelledby="package-cost-heading">
+          <h3 id="package-cost-heading" className="package-section-heading">
+            Package Cost
+          </h3>
+          {costRows.length > 0 ? (
+            <dl className="package-cost-list">
+              {costRows.map((row, index) => (
+                <div key={index} className="package-cost-row">
+                  <dt className="package-cost-label">{row.label}</dt>
+                  <dd className="package-cost-price">{row.price}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : null}
+          {costNotes ? <p className="package-cost-notes">{costNotes}</p> : null}
+        </section>
+      ) : null}
+    </div>
+  );
+}
+
 function PackageInfo() {
   const [packageEntry, setPackageEntry] = React.useState(null);
   const [fallbackPackage, setFallbackPackage] = React.useState(null);
@@ -171,6 +235,7 @@ function PackageInfo() {
                       dangerouslySetInnerHTML={{ __html: packageEntry.contentHtml }}
                     />
                     <PackageItinerary days={packageEntry.itinerary} />
+                    <PackageDetails packageEntry={packageEntry} />
                   </div>
                 ) : null}
 

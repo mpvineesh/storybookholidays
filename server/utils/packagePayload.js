@@ -22,6 +22,48 @@ const mapPackageResponse = (req, packageDocument) => {
   };
 };
 
+const MAX_LIST_ITEMS = 100;
+
+const badRequest = (message) => {
+  const error = new Error(message);
+  error.statusCode = 400;
+  return error;
+};
+
+// Accepts a JSON array or a JSON-encoded string of one (multipart sends strings).
+const parseJsonArray = (value, fieldName) => {
+  if (value === undefined || value === null || value === "") return [];
+  let parsed = value;
+  if (typeof parsed === "string") {
+    try {
+      parsed = JSON.parse(parsed);
+    } catch (_error) {
+      throw badRequest(`${fieldName} must be valid JSON`);
+    }
+  }
+  if (!Array.isArray(parsed)) {
+    throw badRequest(`${fieldName} must be a list`);
+  }
+  return parsed;
+};
+
+// List items may contain commas ("Breakfast, lunch and dinner"), so only the
+// array boundaries separate items.
+const parseTextList = (value, fieldName) =>
+  parseJsonArray(value, fieldName)
+    .map((entry) => String(entry ?? "").trim())
+    .filter(Boolean)
+    .slice(0, MAX_LIST_ITEMS);
+
+const parseCostRows = (value) =>
+  parseJsonArray(value, "costRows")
+    .map((row) => ({
+      label: String(row?.label ?? "").trim(),
+      price: String(row?.price ?? "").trim(),
+    }))
+    .filter((row) => row.label || row.price)
+    .slice(0, MAX_LIST_ITEMS);
+
 const parsePackageInput = (body = {}) => {
   const region = (body.region || "").trim() || "Kerala";
 
@@ -32,6 +74,15 @@ const parsePackageInput = (body = {}) => {
     duration: (body.duration || "").trim(),
     shortDescription: (body.shortDescription || "").trim(),
     contentHtml: body.contentHtml || "",
+    // Only set fields the client sent, so older clients don't wipe them.
+    ...(body.inclusions !== undefined
+      ? { inclusions: parseTextList(body.inclusions, "inclusions") }
+      : {}),
+    ...(body.exclusions !== undefined
+      ? { exclusions: parseTextList(body.exclusions, "exclusions") }
+      : {}),
+    ...(body.costRows !== undefined ? { costRows: parseCostRows(body.costRows) } : {}),
+    ...(body.costNotes !== undefined ? { costNotes: String(body.costNotes).trim() } : {}),
   };
 };
 
@@ -56,16 +107,12 @@ const parseItineraryInput = (body = {}) => {
     try {
       raw = raw.trim() ? JSON.parse(raw) : [];
     } catch (_error) {
-      const error = new Error("Itinerary must be valid JSON");
-      error.statusCode = 400;
-      throw error;
+      throw badRequest("Itinerary must be valid JSON");
     }
   }
 
   if (!Array.isArray(raw)) {
-    const error = new Error("Itinerary must be a list of days");
-    error.statusCode = 400;
-    throw error;
+    throw badRequest("Itinerary must be a list of days");
   }
 
   return raw.slice(0, MAX_ITINERARY_DAYS).map((day = {}) => ({

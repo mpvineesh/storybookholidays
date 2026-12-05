@@ -28,6 +28,22 @@ const itineraryDaySchema = new mongoose.Schema(
   { _id: false }
 );
 
+const costRowSchema = new mongoose.Schema(
+  {
+    label: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+    price: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+  },
+  { _id: false }
+);
+
 const packageSchema = new mongoose.Schema(
   {
     title: {
@@ -77,6 +93,26 @@ const packageSchema = new mongoose.Schema(
     itinerary: {
       type: [itineraryDaySchema],
       default: [],
+    },
+    // Package-wide details shown after the itinerary.
+    inclusions: {
+      type: [String],
+      default: [],
+    },
+    exclusions: {
+      type: [String],
+      default: [],
+    },
+    // Price lines such as "Deluxe hotels" / "₹45,000 per person"; free text so
+    // admins can write any currency or basis.
+    costRows: {
+      type: [costRowSchema],
+      default: [],
+    },
+    costNotes: {
+      type: String,
+      trim: true,
+      default: "",
     },
   },
   {

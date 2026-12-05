@@ -510,6 +510,134 @@ li.current-menu-item a {
   }
 }
 
+/* Package-wide details: inclusions, exclusions and cost */
+.package-details {
+  display: grid;
+  gap: 40px;
+  margin-top: 56px;
+}
+
+.package-section-heading {
+  margin: 0 0 18px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.9rem;
+  line-height: 1.1;
+  color: var(--color-ink);
+}
+
+.package-checklists {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.package-checklists--single {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 760px;
+}
+
+.package-checklist {
+  padding: 28px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-solid);
+}
+
+.package-checklist-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.package-checklist-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  color: var(--color-ink-soft);
+  line-height: 1.6;
+}
+
+.package-checklist .package-checklist-icon {
+  flex: 0 0 22px;
+  height: 22px;
+  margin-top: 1px;
+  border-radius: 50%;
+  font-size: 0.72rem;
+  line-height: 22px;
+  text-align: center;
+}
+
+.package-checklist--included .package-checklist-icon {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-deep);
+}
+
+.package-checklist--excluded .package-checklist-icon {
+  background: rgba(190, 80, 60, 0.1);
+  color: #b0473a;
+}
+
+.package-cost {
+  padding: 32px;
+  border-radius: var(--radius-md);
+  background: var(--color-sand);
+}
+
+.package-cost-list {
+  display: grid;
+  margin: 0;
+}
+
+.package-cost-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 24px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.package-cost-row:first-child {
+  padding-top: 0;
+}
+
+.package-cost-label {
+  margin: 0;
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.package-cost-price {
+  margin: 0;
+  color: var(--color-accent-deep);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.package-cost-notes {
+  margin: 16px 0 0;
+  color: var(--color-ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+
+@media (max-width: 767px) {
+  .package-checklists {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .package-checklist,
+  .package-cost {
+    padding: 22px;
+  }
+}
+
 .button-outline {
   background: rgba(255, 255, 255, 0.78);
   color: var(--color-ink);
